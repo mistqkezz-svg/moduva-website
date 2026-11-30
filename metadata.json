@@ -1,0 +1,6 @@
+{
+  "name": "MODUVA — Build Your Place",
+  "description": "MODUVA Modular Homes Ltd. — Modern, customizable modular homes across Hungary, Germany, Austria, and Czech Republic.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
