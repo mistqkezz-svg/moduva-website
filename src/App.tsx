@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AboutSection } from './components/AboutSection';
+import { AboutPage } from './components/AboutPage';
 import { Configurator } from './components/Configurator';
 import { ContactSection } from './components/ContactSection';
 import { DetailView } from './components/DetailView';
@@ -16,6 +16,7 @@ import {
   ConfiguratorState,
   Language,
   ModelId,
+  PageView,
   QuotePrefill,
   Theme,
 } from './types/moduva';
@@ -31,7 +32,7 @@ export default function App() {
     return saved === 'dark' ? 'dark' : 'light';
   });
 
-  const [activeView, setActiveView] = useState<'home' | 'detail'>('home');
+  const [activeView, setActiveView] = useState<PageView>('home');
   const [heroPreviewId, setHeroPreviewId] = useState<ModelId>('compact');
   const [detailModelId, setDetailModelId] = useState<ModelId>('compact');
 
@@ -76,7 +77,7 @@ export default function App() {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
   };
 
-  const handleNavigate = (sectionId?: string) => {
+  const handleNavigateHome = (sectionId?: string) => {
     setActiveView('home');
     if (sectionId) {
       requestAnimationFrame(() => {
@@ -86,6 +87,11 @@ export default function App() {
     } else {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+  };
+
+  const handleNavigateAbout = () => {
+    setActiveView('about');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleOpenDetail = (id: ModelId) => {
@@ -123,14 +129,16 @@ export default function App() {
         t={t}
         lang={lang}
         theme={theme}
+        activeView={activeView}
         onChangeLang={setLang}
         onToggleTheme={handleToggleTheme}
-        onNavigate={handleNavigate}
+        onNavigateHome={handleNavigateHome}
+        onNavigateAbout={handleNavigateAbout}
         onOpenQuote={() => handleOpenQuote()}
       />
 
       <main className="flex-1">
-        {activeView === 'home' ? (
+        {activeView === 'home' && (
           <>
             <Hero
               t={t}
@@ -157,24 +165,42 @@ export default function App() {
             />
             <Configurator
               t={t}
+              lang={lang}
               models={MODUVA_MODELS}
               config={config}
               onChangeConfig={setConfig}
               onApplyToQuote={handleApplyConfigToQuote}
             />
-            <AboutSection t={t} />
-            <MarketsSection t={t} />
+            <MarketsSection t={t} lang={lang} />
             <ContactSection t={t} models={MODUVA_MODELS} />
           </>
-        ) : (
+        )}
+
+        {activeView === 'detail' && (
           <DetailView
             t={t}
             lang={lang}
+            theme={theme}
             models={MODUVA_MODELS}
             activeModelId={detailModelId}
             onSelectModel={handleOpenDetail}
-            onBackHome={() => handleNavigate('models')}
+            onBackHome={() => handleNavigateHome('models')}
             onOpenQuote={(modelName) => handleOpenQuote(modelName)}
+            onChangeLang={setLang}
+            onToggleTheme={handleToggleTheme}
+          />
+        )}
+
+        {activeView === 'about' && (
+          <AboutPage
+            t={t}
+            lang={lang}
+            theme={theme}
+            onBackHome={() => handleNavigateHome()}
+            onExploreModels={() => handleNavigateHome('models')}
+            onOpenQuote={() => handleOpenQuote()}
+            onChangeLang={setLang}
+            onToggleTheme={handleToggleTheme}
           />
         )}
       </main>
@@ -185,7 +211,8 @@ export default function App() {
         theme={theme}
         onChangeLang={setLang}
         onToggleTheme={handleToggleTheme}
-        onNavigate={handleNavigate}
+        onNavigateHome={handleNavigateHome}
+        onNavigateAbout={handleNavigateAbout}
       />
 
       <QuoteModal

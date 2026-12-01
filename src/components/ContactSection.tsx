@@ -32,55 +32,53 @@ export function ContactSection({ t, models }: ContactSectionProps) {
     setMessage('');
   };
 
-  const socials = ['Instagram', 'Facebook', 'TikTok', 'LinkedIn', 'Pinterest'];
-
   return (
     <section
       id="contact"
-      className="py-20 bg-white dark:bg-[#121E2B] border-b border-[#DCE4EC] dark:border-[#233548]"
+      className="py-20 bg-[#F6F8FA] dark:bg-[#0B131C] border-b border-[#DCE4EC] dark:border-[#233548]"
     >
       <div className="max-w-6xl mx-auto px-6">
         <div className="max-w-2xl mb-12">
-          <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#1B5F8A] dark:text-[#3B98D4] font-semibold mb-2">
+          <p className="text-xs font-medium tracking-wide text-[#1B5F8A] dark:text-[#3B98D4] mb-2">
             {t.contactEyebrow}
           </p>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#102030] dark:text-[#EEF3F8]">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-balance text-[#102030] dark:text-[#EEF3F8]">
             {t.contactTitle}
           </h2>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-[0.92fr_1.08fr] gap-8 items-start">
           {/* Corporate Details */}
-          <div className="bg-[#F6F8FA] dark:bg-[#0B131C] border border-[#DCE4EC] dark:border-[#233548] rounded-2xl p-6 sm:p-8">
+          <div className="bg-white dark:bg-[#121E2B] border border-[#DCE4EC] dark:border-[#233548] rounded-2xl p-6 sm:p-8">
             <h3 className="font-display font-bold text-xl text-[#102030] dark:text-[#EEF3F8] mb-5">
               {t.corpTitle}
             </h3>
 
             <ul className="divide-y divide-[#DCE4EC] dark:divide-[#233548] text-sm">
-              <li className="py-3 first:pt-0">
-                <span className="block text-[11px] font-mono uppercase tracking-wider text-[#748BA9] dark:text-[#7F96AE] font-semibold mb-0.5">
+              <li className="py-3.5 first:pt-0">
+                <span className="block text-xs font-medium text-[#748BA9] dark:text-[#7F96AE] mb-0.5">
                   {t.corpRegLabel}
                 </span>
                 <span className="text-[#102030] dark:text-[#EEF3F8]">
                   {t.corpStructure} · MOD-2022-001
                 </span>
               </li>
-              <li className="py-3">
-                <span className="block text-[11px] font-mono uppercase tracking-wider text-[#748BA9] dark:text-[#7F96AE] font-semibold mb-0.5">
+              <li className="py-3.5">
+                <span className="block text-xs font-medium text-[#748BA9] dark:text-[#7F96AE] mb-0.5">
                   {t.corpAddressLabel}
                 </span>
                 <span className="text-[#102030] dark:text-[#EEF3F8]">
                   6720 Szeged, Innovation Street 12, Hungary
                 </span>
               </li>
-              <li className="py-3">
-                <span className="block text-[11px] font-mono uppercase tracking-wider text-[#748BA9] dark:text-[#7F96AE] font-semibold mb-0.5">
+              <li className="py-3.5">
+                <span className="block text-xs font-medium text-[#748BA9] dark:text-[#7F96AE] mb-0.5">
                   {t.corpHoursLabel}
                 </span>
                 <span className="text-[#102030] dark:text-[#EEF3F8]">{t.corpHoursVal}</span>
               </li>
-              <li className="py-3">
-                <span className="block text-[11px] font-mono uppercase tracking-wider text-[#748BA9] dark:text-[#7F96AE] font-semibold mb-0.5">
+              <li className="py-3.5">
+                <span className="block text-xs font-medium text-[#748BA9] dark:text-[#7F96AE] mb-0.5">
                   {t.corpPhoneLabel}
                 </span>
                 <a
@@ -90,31 +88,30 @@ export function ContactSection({ t, models }: ContactSectionProps) {
                   +36 30 555 0123
                 </a>
               </li>
-              <li className="py-3 last:pb-0">
-                <span className="block text-[11px] font-mono uppercase tracking-wider text-[#748BA9] dark:text-[#7F96AE] font-semibold mb-0.5">
+              <li className="py-3.5 last:pb-0">
+                <span className="block text-xs font-medium text-[#748BA9] dark:text-[#7F96AE] mb-1">
                   {t.corpEmailLabel}
                 </span>
-                <span className="text-[#102030] dark:text-[#EEF3F8] break-words">
-                  moduva.example@gmail.com · info@moduva.example · support@moduva.example
-                </span>
+                <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                  <a
+                    href="mailto:hello@moduva-homes.eu"
+                    className="text-[#1B5F8A] dark:text-[#3B98D4] font-medium hover:underline"
+                  >
+                    hello@moduva-homes.eu
+                  </a>
+                  <a
+                    href="mailto:b2b@moduva-homes.eu"
+                    className="text-[#1B5F8A] dark:text-[#3B98D4] font-medium hover:underline"
+                  >
+                    b2b@moduva-homes.eu
+                  </a>
+                </div>
               </li>
             </ul>
-
-            <div className="flex flex-wrap gap-4 pt-5 mt-5 border-t border-[#DCE4EC] dark:border-[#233548]">
-              {socials.map((s) => (
-                <a
-                  key={s}
-                  href="#contact"
-                  className="text-xs font-semibold text-[#516477] dark:text-[#A9BACB] hover:text-[#1B5F8A] dark:hover:text-[#3B98D4] underline underline-offset-4 transition-colors"
-                >
-                  {s}
-                </a>
-              ))}
-            </div>
           </div>
 
           {/* Direct Quote Form */}
-          <div className="bg-[#F6F8FA] dark:bg-[#0B131C] border border-[#DCE4EC] dark:border-[#233548] rounded-2xl p-6 sm:p-8">
+          <div className="bg-white dark:bg-[#121E2B] border border-[#DCE4EC] dark:border-[#233548] rounded-2xl p-6 sm:p-8">
             <h3 className="font-display font-bold text-xl text-[#102030] dark:text-[#EEF3F8] mb-5">
               {t.formHeading}
             </h3>
@@ -131,7 +128,7 @@ export function ContactSection({ t, models }: ContactSectionProps) {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder={t.formNamePlaceholder}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#DCE4EC] dark:border-[#233548] bg-white dark:bg-[#121E2B] text-sm text-[#102030] dark:text-[#EEF3F8] focus:outline-none focus:border-[#1B5F8A] dark:focus:border-[#3B98D4]"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#DCE4EC] dark:border-[#233548] bg-[#F6F8FA] dark:bg-[#0B131C] text-sm text-[#102030] dark:text-[#EEF3F8] focus:outline-none focus:border-[#1B5F8A] dark:focus:border-[#3B98D4] focus-visible:ring-2 focus-visible:ring-[#1B5F8A]/25"
                 />
               </div>
 
@@ -146,7 +143,7 @@ export function ContactSection({ t, models }: ContactSectionProps) {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder={t.formEmailPlaceholder}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#DCE4EC] dark:border-[#233548] bg-white dark:bg-[#121E2B] text-sm text-[#102030] dark:text-[#EEF3F8] focus:outline-none focus:border-[#1B5F8A] dark:focus:border-[#3B98D4]"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#DCE4EC] dark:border-[#233548] bg-[#F6F8FA] dark:bg-[#0B131C] text-sm text-[#102030] dark:text-[#EEF3F8] focus:outline-none focus:border-[#1B5F8A] dark:focus:border-[#3B98D4] focus-visible:ring-2 focus-visible:ring-[#1B5F8A]/25"
                 />
               </div>
 
@@ -158,7 +155,7 @@ export function ContactSection({ t, models }: ContactSectionProps) {
                   id="cModel"
                   value={model}
                   onChange={(e) => setModel(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#DCE4EC] dark:border-[#233548] bg-white dark:bg-[#121E2B] text-sm text-[#102030] dark:text-[#EEF3F8] focus:outline-none focus:border-[#1B5F8A] dark:focus:border-[#3B98D4]"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#DCE4EC] dark:border-[#233548] bg-[#F6F8FA] dark:bg-[#0B131C] text-sm text-[#102030] dark:text-[#EEF3F8] focus:outline-none focus:border-[#1B5F8A] dark:focus:border-[#3B98D4] focus-visible:ring-2 focus-visible:ring-[#1B5F8A]/25"
                 >
                   {models.map((m) => (
                     <option key={m.id} value={m.name}>
@@ -176,7 +173,7 @@ export function ContactSection({ t, models }: ContactSectionProps) {
                   id="cCountry"
                   value={country}
                   onChange={(e) => setCountry(e.target.value as DeliveryCountry)}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#DCE4EC] dark:border-[#233548] bg-white dark:bg-[#121E2B] text-sm text-[#102030] dark:text-[#EEF3F8] focus:outline-none focus:border-[#1B5F8A] dark:focus:border-[#3B98D4]"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#DCE4EC] dark:border-[#233548] bg-[#F6F8FA] dark:bg-[#0B131C] text-sm text-[#102030] dark:text-[#EEF3F8] focus:outline-none focus:border-[#1B5F8A] dark:focus:border-[#3B98D4] focus-visible:ring-2 focus-visible:ring-[#1B5F8A]/25"
                 >
                   {DELIVERY_COUNTRIES.map((c) => (
                     <option key={c.value} value={c.value}>
@@ -197,7 +194,7 @@ export function ContactSection({ t, models }: ContactSectionProps) {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder={t.formMessagePlaceholder}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#DCE4EC] dark:border-[#233548] bg-white dark:bg-[#121E2B] text-sm text-[#102030] dark:text-[#EEF3F8] focus:outline-none focus:border-[#1B5F8A] dark:focus:border-[#3B98D4]"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#DCE4EC] dark:border-[#233548] bg-[#F6F8FA] dark:bg-[#0B131C] text-sm text-[#102030] dark:text-[#EEF3F8] focus:outline-none focus:border-[#1B5F8A] dark:focus:border-[#3B98D4] focus-visible:ring-2 focus-visible:ring-[#1B5F8A]/25"
                 />
               </div>
 
@@ -212,6 +209,7 @@ export function ContactSection({ t, models }: ContactSectionProps) {
 
               {feedback && (
                 <div
+                  role="status"
                   className={`sm:col-span-2 px-4 py-3 rounded-lg text-sm font-medium border ${
                     feedback.type === 'success'
                       ? 'bg-emerald-500/10 border-emerald-600/40 text-emerald-700 dark:text-emerald-300'

@@ -2,6 +2,8 @@ export type Language = 'en' | 'hu';
 
 export type Theme = 'light' | 'dark';
 
+export type PageView = 'home' | 'detail' | 'about';
+
 export type ModelId = 'compact' | 'living' | 'premium';
 
 export type CustomerType = 'b2c' | 'b2b';
@@ -10,7 +12,7 @@ export type DeliveryCountry = 'Hungary' | 'Austria' | 'Czech Republic' | 'German
 
 export type CardViewMode = 'exterior' | 'plan';
 
-export type DetailViewMode = 'photos' | 'plan';
+export type DetailViewMode = 'photos' | 'exterior' | 'plan';
 
 export interface GalleryPhoto {
   key: string;
@@ -23,6 +25,8 @@ export interface ModuvaModel {
   name: string;
   shortName: string;
   area: string;
+  dimensions: string;
+  energyClass: string;
   price: number;
   beds: string;
   exteriorSrc: string;

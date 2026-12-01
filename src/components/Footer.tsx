@@ -8,7 +8,8 @@ interface FooterProps {
   theme: Theme;
   onChangeLang: (lang: Language) => void;
   onToggleTheme: () => void;
-  onNavigate: (sectionId?: string) => void;
+  onNavigateHome: (sectionId?: string) => void;
+  onNavigateAbout: () => void;
 }
 
 export function Footer({
@@ -17,12 +18,13 @@ export function Footer({
   theme,
   onChangeLang,
   onToggleTheme,
-  onNavigate,
+  onNavigateHome,
+  onNavigateAbout,
 }: FooterProps) {
-  const navItems = [
+  const navItems: Array<{ id: string; label: string; isAbout?: boolean }> = [
     { id: 'models', label: t.navModels },
     { id: 'configurator', label: t.navConfigurator },
-    { id: 'about', label: t.navAbout },
+    { id: 'about', label: t.navAbout, isAbout: true },
     { id: 'markets', label: t.navMarkets },
     { id: 'contact', label: t.navContact },
   ];
@@ -33,7 +35,7 @@ export function Footer({
         <div className="flex flex-wrap items-center justify-between gap-6 pb-6 border-b border-[#DCE4EC] dark:border-[#233548]">
           <button
             type="button"
-            onClick={() => onNavigate()}
+            onClick={() => onNavigateHome()}
             className="cursor-pointer focus:outline-none text-left"
           >
             <BrandMark showSlogan slogan={t.slogan} />
@@ -44,8 +46,8 @@ export function Footer({
               <button
                 key={item.id}
                 type="button"
-                onClick={() => onNavigate(item.id)}
-                className="text-sm text-[#516477] dark:text-[#A9BACB] hover:text-[#1B5F8A] dark:hover:text-[#3B98D4] transition-colors cursor-pointer"
+                onClick={() => (item.isAbout ? onNavigateAbout() : onNavigateHome(item.id))}
+                className="text-sm text-[#516477] dark:text-[#A9BACB] hover:text-[#1B5F8A] dark:hover:text-[#3B98D4] transition-colors whitespace-nowrap cursor-pointer"
               >
                 {item.label}
               </button>
